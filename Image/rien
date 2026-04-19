@@ -1,0 +1,62 @@
+import { useState, useEffect } from 'react';
+import { useApp } from '../context/AppContext';
+import { Sun, Moon, Globe, Menu, X } from 'lucide-react';
+import './Navbar.css';
+
+const Navbar = () => {
+  const { theme, toggleTheme, lang, toggleLang, t, user, logout } = useApp();
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => setScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  return (
+    <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+      <div className="container navbar-inner">
+        <a href="/" className="navbar-logo">
+          <span className="logo-elite">Elite</span>
+          <span className="logo-voyage">Voyage</span>
+          <span className="logo-ci">CI</span>
+        </a>
+
+        <ul className={`navbar-links ${menuOpen ? 'open' : ''}`}>
+          <li><a href="#destinations" onClick={() => setMenuOpen(false)}>{t.nav.destinations}</a></li>
+          <li><a href="#how" onClick={() => setMenuOpen(false)}>{t.nav.services}</a></li>
+          <li><a href="#offers" onClick={() => setMenuOpen(false)}>{t.nav.about}</a></li>
+          <li><a href="#contact" onClick={() => setMenuOpen(false)}>{t.nav.contact}</a></li>
+        </ul>
+
+        <div className="navbar-actions">
+          <button className="icon-btn" onClick={toggleLang} title="Langue">
+            <Globe size={18} />
+            <span>{lang.toUpperCase()}</span>
+          </button>
+
+          <button className="icon-btn" onClick={toggleTheme} title="Theme">
+            {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+          </button>
+
+          {user ? (
+            <button className="btn-primary" onClick={logout}>
+              {t.nav.login}
+            </button>
+          ) : (
+            <a href="/login" className="btn-primary">
+              {t.nav.login}
+            </a>
+          )}
+
+          <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)}>
+            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
+      </div>
+    </nav>
+  );
+};
+
+export default Navbar;

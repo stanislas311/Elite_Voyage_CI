@@ -1,0 +1,210 @@
+.demandes-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  background: rgba(255,255,255,0.05);
+  color: rgba(255,255,255,0.4);
+  border: 1px solid rgba(255,255,255,0.06);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-transform: capitalize;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: rgba(0,112,74,0.2);
+  color: #00704A;
+  border-color: rgba(0,112,74,0.3);
+}
+
+.demandes-count span {
+  font-size: 13px;
+  color: rgba(255,255,255,0.3);
+}
+
+.demandes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.demande-card {
+  background: #1a1a2e;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+.demande-card:hover {
+  border-color: rgba(255,255,255,0.12);
+}
+
+.demande-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  gap: 16px;
+}
+
+.demande-client {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.demande-avatar {
+  width: 42px;
+  height: 42px;
+  background: rgba(0,112,74,0.2);
+  color: #00704A;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.demande-nom {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 3px;
+}
+
+.demande-contact {
+  font-size: 12px;
+  color: rgba(255,255,255,0.35);
+}
+
+.demande-statut-badge {
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+.demande-card-body {
+  padding: 20px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.demande-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.demande-info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.demande-info-label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.demande-info-value {
+  font-size: 14px;
+  color: rgba(255,255,255,0.8);
+  font-weight: 500;
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.badge-green {
+  background: rgba(0,112,74,0.2);
+  color: #00704A;
+}
+
+.badge-orange {
+  background: rgba(242,101,34,0.2);
+  color: #F26522;
+}
+
+.demande-card-footer {
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.demande-action-label {
+  font-size: 12px;
+  color: rgba(255,255,255,0.3);
+  white-space: nowrap;
+}
+
+.demande-statut-btns {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.statut-pill {
+  padding: 6px 14px;
+  border-radius: 50px;
+  font-size: 12px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  background: rgba(255,255,255,0.04);
+  color: rgba(255,255,255,0.35);
+  border: 1px solid rgba(255,255,255,0.08);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-transform: capitalize;
+}
+
+.statut-pill:hover {
+  background: rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.7);
+}
+
+.statut-pill-active {
+  font-weight: 600;
+}
+
+.empty-demandes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  color: rgba(255,255,255,0.2);
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .demande-info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .demande-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

@@ -1,0 +1,6 @@
+/* Register utilise les memes styles que Login */
+/* Ce fichier est intentionnellement minimal */
+
+.auth-page .auth-left {
+  background: linear-gradient(135deg, #1A1A2E 0%, var(--green-dark) 60%, var(--orange) 100%);
+}
